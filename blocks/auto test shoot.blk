@@ -1,0 +1,294 @@
+<xml xmlns="https://developers.google.com/blockly/xml">
+<variables>
+<variable id=":,!!M/Kt0;|9]%fw;j+T">flywheel velocity</variable>
+</variables>
+<block type="controls_whileUntil" id="[cz]Q6$CKW$F.GFYGW1." x="24" y="116">
+<field name="MODE">WHILE</field>
+</block>
+<block type="procedures_defnoreturn" id="WtpyD@tEu+EoY=P9iY,D" deletable="false" x="25" y="169">
+<field name="NAME">runOpMode</field>
+<comment pinned="false" h="141" w="577">This sample contains the bare minimum Blocks for any regular OpMode. The 3 blue
+Comment Blocks show where to place Initialization code (runs once, after touching the
+DS INIT button, and before touching the DS Start arrow), Run code (runs once, after
+touching Start), and Loop code (runs repeatedly while the OpMode is active, namely not
+Stopped).</comment>
+<data>{"commentPositionLeft":-20,"commentPositionTop":-169}</data>
+<statement name="STACK">
+<block type="variables_set" id="L;^Hapi|9yl.nPPt[EwC">
+<field name="VAR" id=":,!!M/Kt0;|9]%fw;j+T">flywheel velocity</field>
+<value name="VALUE">
+<block type="math_number" id="X%]3GW8/`n|K5(B}x?SK">
+<field name="NUM">1300</field>
+</block>
+</value>
+<next>
+<block type="servo_setProperty_Number" id="d8pTx|ER|Q9xOHW72GmN">
+<field name="IDENTIFIER">RightBallStopAsServo</field>
+<field name="PROP">Position</field>
+<data>{"IDENTIFIER":"RightBallStop"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="G_:/Q19yg!`p*$B:pP~i">
+<field name="NUM">0.1</field>
+</shadow>
+</value>
+<next>
+<block type="servo_setProperty_Number" id="?!^5g.mvfW{tyJUK(^w-">
+<field name="IDENTIFIER">ballStopAsServo</field>
+<field name="PROP">Position</field>
+<data>{"IDENTIFIER":"ballStop"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="wZI7MpZL:MT^pF}r[5rC">
+<field name="NUM">1</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setProperty_RunMode" id="@Kph=226SqK17D,IFtr_">
+<field name="IDENTIFIER">LauncherAsDcMotor</field>
+<field name="PROP">Mode</field>
+<data>{"IDENTIFIER":"Launcher"}</data>
+<value name="VALUE">
+<shadow type="dcMotor_typedEnum_runMode" id="S-f)NyhXg~~Swb4}ItdV">
+<field name="RUN_MODE">RUN_USING_ENCODER</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setProperty_Direction" id="]m5sL4/sk[J)x?}ij~W%">
+<field name="IDENTIFIER">FeederAsDcMotor</field>
+<field name="PROP">Direction</field>
+<data>{"IDENTIFIER":"Feeder"}</data>
+<value name="VALUE">
+<shadow type="dcMotor_typedEnum_direction" id="N.[V!m#q1m_!1tTRd|Hd">
+<field name="DIRECTION">REVERSE</field>
+</shadow>
+</value>
+<next>
+<block type="comment" id="Lc#BFtj*NTB48YL;eBl.">
+<field name="COMMENT">Put initialization blocks here.</field>
+<next>
+<block type="linearOpMode_waitForStart" id=":`$wN_ci`O;o6P0~.(+g">
+<next>
+<block type="controls_if" id="}Q?5mbxSO8Di;i!__6[y">
+<value name="IF0">
+<block type="linearOpMode_opModeIsActive" id=")o%YFX/#9kvv^sgXr4~5"/>
+</value>
+<statement name="DO0">
+<block type="dcMotor_setProperty_Number" id="+t?H)zcOt3PVx-(p0TW/">
+<field name="IDENTIFIER">LauncherAsDcMotor</field>
+<field name="PROP">Velocity</field>
+<data>{"IDENTIFIER":"Launcher"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="*0+FuFiu8#KyV?9EKlx,">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="(Jsi:UspM@I!!p;`RzAB">
+<field name="VAR" id=":,!!M/Kt0;|9]%fw;j+T">flywheel velocity</field>
+</block>
+</value>
+<next>
+<block type="controls_whileUntil" id="^0Kagy/e+Ea{rbZPv2G6">
+<field name="MODE">UNTIL</field>
+<value name="BOOL">
+<block type="logic_operation" id="x,O-=XzgZ+y+q629E8$/">
+<field name="OP">AND</field>
+<value name="A">
+<block type="logic_compare" id="_Y$)i5v?L;D#i?U*KNho">
+<field name="OP">LT</field>
+<value name="A">
+<block type="dcMotor_getProperty_Number" id="J1iF{wKT}v^*hglg%byg">
+<field name="IDENTIFIER">LauncherAsDcMotor</field>
+<field name="PROP">Velocity</field>
+<data>{"IDENTIFIER":"Launcher"}</data>
+</block>
+</value>
+<value name="B">
+<block type="math_arithmetic" id="`jG$va*FY7o!+`?9p*j^">
+<field name="OP">ADD</field>
+<value name="A">
+<shadow type="math_number" id="lx!,x+$($Y)hfFyLI13b">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="u5rDrJFU9jD`SrfkcBZs">
+<field name="VAR" id=":,!!M/Kt0;|9]%fw;j+T">flywheel velocity</field>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number" id="D[g?v~~V5E=#$4G_MqD!">
+<field name="NUM">80</field>
+</shadow>
+</value>
+</block>
+</value>
+</block>
+</value>
+<value name="B">
+<block type="logic_compare" id="/z~Oq@@PT5QJ]aR1QYOI">
+<field name="OP">GT</field>
+<value name="A">
+<block type="dcMotor_getProperty_Number" id="P!V.5+eDZD.(*#L.Q*r^">
+<field name="IDENTIFIER">LauncherAsDcMotor</field>
+<field name="PROP">Velocity</field>
+<data>{"IDENTIFIER":"Launcher"}</data>
+</block>
+</value>
+<value name="B">
+<block type="math_arithmetic" id=".Pyfb*FBJBh*+SQH,kk~">
+<field name="OP">MINUS</field>
+<value name="A">
+<shadow type="math_number" id="/xFvqOX4/un6=ZvUi/].">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="XZ:hLuucKu5^djUk7s`i">
+<field name="VAR" id=":,!!M/Kt0;|9]%fw;j+T">flywheel velocity</field>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number" id="z9U`}wC2v4^sB-46}Knf">
+<field name="NUM">20</field>
+</shadow>
+</value>
+</block>
+</value>
+</block>
+</value>
+</block>
+</value>
+<statement name="DO">
+<block type="linearOpMode_sleep_Number" id="LxL()!q9[~SH[^j$Q%;_">
+<value name="MILLISECONDS">
+<shadow type="math_number" id="Tp41`mI_8*EC}YfZs])0">
+<field name="NUM">1</field>
+</shadow>
+</value>
+</block>
+</statement>
+<next>
+<block type="controls_if" id="dTV:O(~oh3,4!1MF+P=_">
+<mutation else="1"/>
+<value name="IF0">
+<block type="logic_operation" id="~Fkn,RXqM)):,{}1LhMV">
+<field name="OP">AND</field>
+<value name="A">
+<block type="logic_compare" id="`:qEtZAEday(X`46iB5V">
+<field name="OP">LT</field>
+<value name="A">
+<block type="dcMotor_getProperty_Number" id="T{fNcK5DgnO%,93?Q_4p">
+<field name="IDENTIFIER">LauncherAsDcMotor</field>
+<field name="PROP">Velocity</field>
+<data>{"IDENTIFIER":"Launcher"}</data>
+</block>
+</value>
+<value name="B">
+<block type="math_arithmetic" id="UtbjgTqQ}W4^FAw##Ctr">
+<field name="OP">ADD</field>
+<value name="A">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="CN0mD?[@_7wa+DIa):Y`">
+<field name="VAR" id=":,!!M/Kt0;|9]%fw;j+T">flywheel velocity</field>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number" id="I9DsMAoWUM:JrY/,W(a%">
+<field name="NUM">80</field>
+</shadow>
+</value>
+</block>
+</value>
+</block>
+</value>
+<value name="B">
+<block type="logic_compare" id="$Y=W8,g0ZV5NwZ+m?GQa">
+<field name="OP">GT</field>
+<value name="A">
+<block type="dcMotor_getProperty_Number" id="a0jK7^%**GmM5Y}JZh*M">
+<field name="IDENTIFIER">LauncherAsDcMotor</field>
+<field name="PROP">Velocity</field>
+<data>{"IDENTIFIER":"Launcher"}</data>
+</block>
+</value>
+<value name="B">
+<block type="math_arithmetic" id="77i!)m]:*r7qs|6(kMzE">
+<field name="OP">MINUS</field>
+<value name="A">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="faX:fF+13BpsZFpQ:.j~">
+<field name="VAR" id=":,!!M/Kt0;|9]%fw;j+T">flywheel velocity</field>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number" id="t)yIIXr|@4fjo=:ocHJh">
+<field name="NUM">20</field>
+</shadow>
+</value>
+</block>
+</value>
+</block>
+</value>
+</block>
+</value>
+<statement name="DO0">
+<block type="servo_setProperty_Number" id="yv4My6~w]zu41I(B8ZIV">
+<field name="IDENTIFIER">RightBallStopAsServo</field>
+<field name="PROP">Position</field>
+<data>{"IDENTIFIER":"RightBallStop"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="lVep50k%x6CLo(D=o$Mc">
+<field name="NUM">1</field>
+</shadow>
+</value>
+<next>
+<block type="servo_setProperty_Number" id="B04tl/XTpBqrbq1AB4^|">
+<field name="IDENTIFIER">ballStopAsServo</field>
+<field name="PROP">Position</field>
+<data>{"IDENTIFIER":"ballStop"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="l|Qh/xC^91u7@-DVYcw%">
+<field name="NUM">0</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</statement>
+</block>
+</next>
+</block>
+</next>
+</block>
+</statement>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</statement>
+</block>
+<block type="comment" id="(rU-p_T_/B|vExcs}liL" x="451" y="280">
+<field name="COMMENT">Put run blocks here.</field>
+</block>
+<block type="comment" id="Jh/;L$n@JuX8AQJDFCul" x="472" y="360">
+<field name="COMMENT">Put loop blocks here.</field>
+<next>
+<block type="telemetry_update" id="exvivmft-pX$n!1,8Ea$"/>
+</next>
+</block>
+<block type="linearOpMode_opModeIsActive" id="e)cr{!2VIET83s,JWC.=" x="377" y="380"/>
+</xml>
+<?xml version='1.0' encoding='UTF-8' standalone='yes' ?>
+<Extra>
+<OpModeMeta flavor="AUTONOMOUS" group="" autoTransition="first contest code" />
+<Enabled value="true" />
+</Extra>

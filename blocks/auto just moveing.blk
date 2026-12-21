@@ -1,0 +1,240 @@
+<xml xmlns="https://developers.google.com/blockly/xml">
+<block type="procedures_defnoreturn" id="WtpyD@tEu+EoY=P9iY,D" deletable="false" x="25" y="169">
+<field name="NAME">runOpMode</field>
+<comment pinned="true" h="141" w="577">This sample contains the bare minimum Blocks for any regular OpMode. The 3 blue
+Comment Blocks show where to place Initialization code (runs once, after touching the
+DS INIT button, and before touching the DS Start arrow), Run code (runs once, after
+touching Start), and Loop code (runs repeatedly while the OpMode is active, namely not
+Stopped).</comment>
+<data>{"commentPositionLeft":-20,"commentPositionTop":-169}</data>
+<statement name="STACK">
+<block type="dcMotor_setProperty_Direction" id="Okne],2vaqM7Q$I[GkIo">
+<field name="IDENTIFIER">leftbackAsDcMotor</field>
+<field name="PROP">Direction</field>
+<data>{"IDENTIFIER":"leftback"}</data>
+<value name="VALUE">
+<shadow type="dcMotor_typedEnum_direction" id="2CSX53mbv+fu7MUOO-D|">
+<field name="DIRECTION">REVERSE</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setProperty_Direction" id="VZ)2UoCKuQ`{$v/-ac3s">
+<field name="IDENTIFIER">leftfrontAsDcMotor</field>
+<field name="PROP">Direction</field>
+<data>{"IDENTIFIER":"leftfront"}</data>
+<value name="VALUE">
+<shadow type="dcMotor_typedEnum_direction" id="}/y3LCKZ@?tS%Jc(NG1Q">
+<field name="DIRECTION">REVERSE</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setProperty_Direction" id="KgN/qq1Vhs4/q/N?$pd;">
+<field name="IDENTIFIER">rightbackAsDcMotor</field>
+<field name="PROP">Direction</field>
+<data>{"IDENTIFIER":"rightback"}</data>
+<value name="VALUE">
+<shadow type="dcMotor_typedEnum_direction" id="13L8am%Dfs!{+jH$~}SS">
+<field name="DIRECTION">FORWARD</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setProperty_Direction" id="z#u[~iTeWQ6HFS,/e:^S">
+<field name="IDENTIFIER">rightfrontAsDcMotor</field>
+<field name="PROP">Direction</field>
+<data>{"IDENTIFIER":"rightfront"}</data>
+<value name="VALUE">
+<shadow type="dcMotor_typedEnum_direction" id=".uCE5@S8p1=.2cclZ2+1">
+<field name="DIRECTION">FORWARD</field>
+</shadow>
+</value>
+<next>
+<block type="comment" id="Lc#BFtj*NTB48YL;eBl.">
+<field name="COMMENT">Put initialization blocks here.</field>
+<next>
+<block type="linearOpMode_waitForStart" id=":`$wN_ci`O;o6P0~.(+g">
+<next>
+<block type="controls_if" id="}Q?5mbxSO8Di;i!__6[y">
+<value name="IF0">
+<block type="linearOpMode_opModeIsActive" id=")o%YFX/#9kvv^sgXr4~5"/>
+</value>
+<statement name="DO0">
+<block type="dcMotor_setDualProperty_Number" id="]]@={A5oX59s!jVHE7*K">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">leftbackAsDcMotor</field>
+<field name="IDENTIFIER2">leftfrontAsDcMotor</field>
+<data>{"IDENTIFIER1":"leftback","IDENTIFIER2":"leftfront"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="O,O0UR1Kgrm%rGwdjUNb">
+<field name="NUM">0.4</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="?EjY$m?bXXR)tH^@GI|.">
+<field name="NUM">0.4</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setDualProperty_Number" id="j==OA%K)L!Eypr^5j^Q`">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">rightbackAsDcMotor</field>
+<field name="IDENTIFIER2">rightfrontAsDcMotor</field>
+<data>{"IDENTIFIER1":"rightback","IDENTIFIER2":"rightfront"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="f7ft(?pvc4Kfi,pt~_BL">
+<field name="NUM">0.4</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="PlPbG_3#0U$Boa+U:U+;">
+<field name="NUM">0.4</field>
+</shadow>
+</value>
+<next>
+<block type="linearOpMode_sleep_Number" id="{R?AY}`(Irk@C25Ww*RE">
+<value name="MILLISECONDS">
+<shadow type="math_number" id="(T:;hU9zA$[TFaBi@tYE">
+<field name="NUM">500</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setDualProperty_Number" id="){KZ6KdUV%p2sC/s#oI/">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">leftbackAsDcMotor</field>
+<field name="IDENTIFIER2">leftfrontAsDcMotor</field>
+<data>{"IDENTIFIER1":"leftback","IDENTIFIER2":"leftfront"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="bDs4Gn}[k:DgTWG*T[c|">
+<field name="NUM">-0.5</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="2j`!:v^m9$i*YHsnh9yC">
+<field name="NUM">0.5</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setDualProperty_Number" id="BqKV~]kZjDx*hM8y6^5J">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">rightbackAsDcMotor</field>
+<field name="IDENTIFIER2">rightfrontAsDcMotor</field>
+<data>{"IDENTIFIER1":"rightback","IDENTIFIER2":"rightfront"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="?v@?$EYn^4ac0cR?f/6z">
+<field name="NUM">0.5</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="7l^?hbZi/=~c_dT86D%2">
+<field name="NUM">-0.5</field>
+</shadow>
+</value>
+<next>
+<block type="linearOpMode_sleep_Number" id="E_Al:@#}#Ct9.15-9.E%">
+<value name="MILLISECONDS">
+<shadow type="math_number" id="fI|j$$b/C4`O4:4ZK!wO">
+<field name="NUM">1950</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</statement>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</statement>
+</block>
+<block type="dcMotor_setDualProperty_Number" id=";c{oZPpqV]ux|4V;SX%d" x="290" y="240">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">FeederAsDcMotor</field>
+<field name="IDENTIFIER2">IntakeAsDcMotor</field>
+<data>{"IDENTIFIER1":"Feeder","IDENTIFIER2":"Intake"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="1J.2ram2Qm(zg*d7O!{x">
+<field name="NUM">1</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="*S`K$X1Z!oRIm?4u5L)2">
+<field name="NUM">1</field>
+</shadow>
+</value>
+</block>
+<block type="controls_whileUntil" id="o]m@svGMt2zg!ZAbW#2A" x="-202" y="398">
+<field name="MODE">WHILE</field>
+</block>
+<block type="controls_whileUntil" id="s}qdR6bi^^e8PFWtSN7(" x="296" y="441">
+<field name="MODE">WHILE</field>
+<statement name="DO">
+<block type="dcMotor_setDualProperty_Number" id="EWaT-KG~UcTVMh#XE$tH">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">leftbackAsDcMotor</field>
+<field name="IDENTIFIER2">leftfrontAsDcMotor</field>
+<data>{"IDENTIFIER1":"leftback","IDENTIFIER2":"leftfront"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="KWhCCa8ydU+=hEXWded0">
+<field name="NUM">1</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="H:|Nup$mm[Znpe_mES)`">
+<field name="NUM">1</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setDualProperty_Number" id="[ntpbQrA=XI08za:?^k%">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">rightbackAsDcMotor</field>
+<field name="IDENTIFIER2">rightfrontAsDcMotor</field>
+<data>{"IDENTIFIER1":"rightback","IDENTIFIER2":"rightfront"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="HIj8=d{1@d3xZA3G/!FW">
+<field name="NUM">1</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id=".*v{4MRMU%|V58So*#RT">
+<field name="NUM">1</field>
+</shadow>
+</value>
+<next>
+<block type="linearOpMode_sleep_Number" id="cW$m=/2Cx+R#j83Oz/uf">
+<value name="MILLISECONDS">
+<shadow type="math_number" id=")#5X~r5-NquWOmCFkdyv">
+<field name="NUM">1000</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</next>
+</block>
+</statement>
+</block>
+<block type="comment" id="(rU-p_T_/B|vExcs}liL" x="144" y="651">
+<field name="COMMENT">Put run blocks here.</field>
+</block>
+</xml>
+<?xml version='1.0' encoding='UTF-8' standalone='yes' ?>
+<Extra>
+<OpModeMeta flavor="AUTONOMOUS" group="" autoTransition="first contest code" />
+<Enabled value="true" />
+</Extra>
