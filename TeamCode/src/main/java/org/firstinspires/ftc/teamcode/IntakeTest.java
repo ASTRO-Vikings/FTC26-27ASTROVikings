@@ -106,16 +106,16 @@ public class IntakeTest extends LinearOpMode {
             leftrear.setPower(backLeftPower);
             rightrear.setPower(backRightPower);
             // Show the elapsed game time and wheel power.
-            while (gamepad2.a) {
+            while (opModeIsActive() && gamepad2.a) {
                 intakemotor.setPower(0.25);
             }
-            while (gamepad2.b) {
+            while (opModeIsActive() && gamepad2.b) {
                 intakemotor.setPower(0.5);
             }
-            while (gamepad2.x) {
+            while (opModeIsActive() && gamepad2.x) {
                 intakemotor.setPower(0.75);
             }
-            while (gamepad2.y) {
+            while (opModeIsActive() && gamepad2.y) {
                 intakemotor.setPower(1);
             }
         }
