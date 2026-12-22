@@ -37,7 +37,7 @@ public class AutoTestShoot extends LinearOpMode {
         waitForStart();
         if (opModeIsActive()) {
             Launcher.setVelocity(flywheel_velocity);
-            while (!(Launcher.getVelocity() < flywheel_velocity + 80 && Launcher.getVelocity() > flywheel_velocity - 20)) {
+            while (opModeIsActive() && !(Launcher.getVelocity() < flywheel_velocity + 80 && Launcher.getVelocity() > flywheel_velocity - 20)) {
                 sleep(1);
             }
             if (Launcher.getVelocity() < flywheel_velocity + 80 && Launcher.getVelocity() > flywheel_velocity - 20) {
